@@ -1,9 +1,11 @@
+**!! This process can be followed to either deploy Formare or make a new Node.JS GCP server.**
+
 Following the process of my capstone course at UNA, this is a compilation of everything necessary to start up and configure a basic Web App using NodeJS.
 
 # **Setting Up The Server**
 
 ## **GCP**
-- [Create your VM (e2-medium](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/create-gcp-compute-engine-vm-instance)
+- [Create your VM (e2-medium)](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/create-gcp-compute-engine-vm-instance)
 - Give the server your public SSH key
 - Set the server to accept HTTP and HTTPs on the firewall
 - Set up PM2
@@ -66,6 +68,28 @@ sudo systemctl reload nginx
 ```
 
 ## GitHub Repo
+Here is where the guide runs into a fork. The following section is for setting up Formare on your GCP server, anything after that is for a unique GCP application.
+
+### Deploying Formare
+1. Clone the Formare GitHub repo to the GCP server.
+2. Run `sudo apt install -y node` to download node and npm.
+3. `cd` into the repo folder and then `cd` into `/client`.
+4. In `/client`, do `npm i` and let npm install the necessary packages.
+5. Still in `/client`, run `npm run build` to build the React app.
+6. `cd` out of `/client` and into `/server`
+7. Create the `.env` file with the following structure:
+```
+MONGO_URI=<your-mongodb-connection-key>
+SESSION_SECRET=<your-session-secret>
+OPENAI_API_KEY=<your-open-api-key>
+```
+You will have to set up a [MongoDB account](https://www.mongodb.com/) and follow the connection guide for your cluster.
+If you want OpenAI to also work, you'll need to pay for an OpenAI API key.
+8. Run `npm i` again in `/server` and let the necessary packages be installed.
+9. From here, you should be able to use `node app.js` to run Formare, or you can use PM2 following the PM2 portion of the guide.
+**NOTE: Step 5 will have to be repeated anytime anything in `/client` is changed unless you change the routes to utilize `npm run build` and a secondary localhost server instead for development.**
+
+### Deploying a new app
 This part is really simple, and is ran through by GitHub itself. However, there is something necessary. On the `.gitignore`, instead of none, click the drop down and use `node`.
 
 ## Web App (Local)
@@ -95,6 +119,7 @@ npm install --save-dev nodemon
 ```
 
 ### NodeJS
+
 1. Create your app.js file.
 2. Add the following code:
 ```app.js
@@ -163,12 +188,12 @@ export async function connectDB() {
     }
 }
 ```
-<br>
 7. Go to MongoDB Atlas, create your cluster, and grab the Mongo connect key to that cluster.
 8. Create the file `.env` in your project and add your MongoDB key to it:
 ```
 MONGO_URI=<mongo-key>
 ```
+
 9. Whitelist your current IP on MongoDB `(Security & Networking -> IP Whitelist)`
 And, your project should now serve a basic index.html and be connected to your MongoDB.
 
@@ -240,3 +265,9 @@ document.addEventListener("DOMContentLoaded", async function() {
 });
 ```
 Presuming we did this all correctly, you should now have an API call.
+
+### PM2 
+1. Install PM2 through npm with `sudo npm install pm2`
+2. Start the application by using the command `pm2 start app.js` in the directory with the Node.JS `app.js` file.
+3. Use `pm2 startup` to generate a command for PM2 to run on server startup and save it with `pm2 save`
+4. Now, PM2 should be reliably set up.
