@@ -83,11 +83,13 @@ MONGO_URI=<your-mongodb-connection-key>
 SESSION_SECRET=<your-session-secret>
 OPENAI_API_KEY=<your-open-api-key>
 ```
-You will have to set up a [MongoDB account](https://www.mongodb.com/) and follow the connection guide for your cluster.
-If you want OpenAI to also work, you'll need to pay for an OpenAI API key.
 8. Run `npm i` again in `/server` and let the necessary packages be installed.
-9. From here, you should be able to use `node app.js` to run Formare, or you can use PM2 following the PM2 portion of the guide.
-**NOTE: Step 5 will have to be repeated anytime anything in `/client` is changed unless you change the routes to utilize `npm run build` and a secondary localhost server instead for development.**
+9. From here, you should be able to use `node app.js` to run Formare, or you can use PM2 following the [PM2 portion](#pm2) of the guide.
+
+**NOTES:**
+- **You will have to set up a [MongoDB account](https://www.mongodb.com/) and follow the connection guide for your cluster.**
+- **If you want OpenAI to also work, you'll need to pay for an OpenAI API key.**
+- **Step 5 will have to be repeated anytime anything in `/client` is changed unless you change the routes to utilize `npm run build` and a secondary localhost server instead for development.**
 
 ### Deploying a new app
 This part is really simple, and is ran through by GitHub itself. However, there is something necessary. On the `.gitignore`, instead of none, click the drop down and use `node`.
