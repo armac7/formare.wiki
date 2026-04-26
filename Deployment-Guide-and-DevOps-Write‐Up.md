@@ -1,6 +1,23 @@
 **!! This process can be followed to either deploy Formare or make a new Node.JS GCP server.**
 
-Following the process of my capstone course at UNA, this is a compilation of everything necessary to start up and configure a basic Web App using NodeJS.
+## Table of Contents
+- [Setting Up The Server](#setting-up-the-server)
+  - [GCP](#gcp)
+    - [Adding SSH to your server](#adding-ssh-to-your-server)
+    - [Setting up Nginx](#setting-up-nginx)
+  - [GitHub Repo](#github-repo)
+    - [Deploying Formare](#deploying-formare)
+    - [Deploying a new app](#deploying-a-new-app)
+  - [Web App (Local)](#web-app-local)
+    - [NPM](#npm)
+    - [NodeJS](#nodejs)
+    - [API Call](#api-call)
+    - [PM2](#pm2)
+  - [Explanation of PM2 and Nginx](#explanation-of-pm2-and-nginx)
+
+
+***
+
 
 # **Setting Up The Server**
 
@@ -273,3 +290,11 @@ Presuming we did this all correctly, you should now have an API call.
 2. Start the application by using the command `pm2 start app.js` in the directory with the Node.JS `app.js` file.
 3. Use `pm2 startup` to generate a command for PM2 to run on server startup and save it with `pm2 save`
 4. Now, PM2 should be reliably set up.
+
+## Explanation of PM2 and Nginx
+
+**PM2** <br>
+_"PM2 is a process manager for Node.js applications that helps manage and scale Node.js processes across multiple cores. PM2 provides built-in load balancing capabilities for Node.js applications, which means it can distribute client requests across multiple instances of the application to optimize performance and maintain high availability. PM2 is primarily designed for managing Node.js applications and runs on various platforms like Linux, Mac, and Windows."_ [(stackshare.io)](https://stackshare.io/stackups/nginx-vs-pm2)
+
+**Nginx** <br>
+_"nginx is a full-featured web server that supports various protocols like HTTP, HTTPS, WebSocket, and more. It can also serve static files, handle SSL/TLS encryption, and perform advanced configurations like URL rewriting and caching. nginx can act as a reverse proxy, meaning it can receive client requests and forward them to backend servers based on various rules, such as load balancing algorithms or specific URLs. This allows nginx to serve as a gateway between clients and backend applications, offering additional security and flexibility."_ [(stackshare.io)](https://stackshare.io/stackups/nginx-vs-pm2)
