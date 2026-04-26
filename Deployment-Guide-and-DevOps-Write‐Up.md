@@ -285,6 +285,14 @@ document.addEventListener("DOMContentLoaded", async function() {
 ```
 Presuming we did this all correctly, you should now have an API call.
 
+### Back to GCP
+1. Go back to your GCP server and clone your repo (might need to install git, `sudo apt install git`)
+2. Install node `sudo apt install -y node`
+3. Run `npm i` to download dependencies.
+4. Create the `.env` file and copy the contents of your local `.env` file to it.
+5. Test `node app.js` and fix problems that might flag.
+6. Now, you can set up PM2.
+
 ### PM2 
 1. Install PM2 through npm with `sudo npm install pm2`
 2. Start the application by using the command `pm2 start app.js` in the directory with the Node.JS `app.js` file.
