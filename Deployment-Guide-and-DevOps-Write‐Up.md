@@ -115,7 +115,7 @@ This part is really simple, and is ran through by GitHub itself. However, there 
 Follow the steps when setting up the GitHub repo to initialize the repo on your devbox.
 
 Overview:
-- Initialize NPM
+- Initialize NPM (install first `sudo apt install -y node`)
 - Install necessary NPM (Node Package Manager) dependencies
 - Set up a basic NodeJS server
 - Serve static files from backend to user
